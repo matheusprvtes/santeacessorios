@@ -1,0 +1,13 @@
+{
+  "name": "Lista VIP Santé",
+  "short_name": "Santé",
+  "description": "Entre para a Lista VIP Santé e receba o aviso de abertura da ação.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#A63B32",
+  "theme_color": "#A63B32",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

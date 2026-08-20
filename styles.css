@@ -10,30 +10,35 @@
 :root {
   /* --- Esquema invertido: o vermelho da marca é o fundo,
          o amarelo claro é a tinta --- */
-  --brand:      #A63B32;   /* terracota da marca */
+  --brand:      #A84730;   /* terracota da marca */
   --butter:     #F2EECB;   /* amarelo claro */
   --paper:      #FFFFFF;   /* reservado a contornos e ao texto dos CTAs */
   --ink:        #000000;
 
   /* --- Camadas do fundo --- */
-  --cream:      #A63B32;   /* fundo da página */
-  --bg-deep:    #93332B;
-  --bg-deepest: #7C2A24;
-  --surface:    rgba(255, 255, 255, 0.08);   /* cartões sobre o vermelho */
-  --sand:       rgba(255, 255, 255, 0.10);   /* faixas e prefixos */
-  --sand-deep:  rgba(255, 255, 255, 0.16);
+  --cream:      #A84730;   /* fundo da página */
+  --bg-deep:    #953F2B;
+  --bg-deepest: #7D3524;
+  /* --- Cartões: véu ESCURO, não claro ---
+     No terracota #A84730 não sobra margem para clarear o fundo: com 10%
+     de branco por cima, até o amarelo em opacidade cheia cai para 4,07:1
+     e reprova. Escurecendo, o cartão recua e o texto ganha contraste. */
+  --surface:    rgba(92, 26, 14, 0.20);   /* cartões sobre o terracota */
+  --sand:       rgba(92, 26, 14, 0.26);   /* faixas e prefixos */
+  --sand-deep:  rgba(92, 26, 14, 0.34);
 
   /* --- Texto ---
-     Amarelo claro sobre o vermelho da marca dá 5,43:1; o branco puro
-     (6,38:1) fica para os CTAs e seus contornos.
+     Sobre o terracota #A84730 o amarelo claro dá 4,95:1 e o branco puro
+     5,82:1 — este fica para os CTAs e seus contornos.
 
-     Sobre um vermelho saturado quase não há espaço para um tom "apagado":
-     a 0,68 de opacidade o texto cai para 3,36:1 e reprova. O piso que
-     passa nos três fundos é 0,88 — por isso os três níveis ficam próximos
-     e a hierarquia passa a ser conduzida por tamanho e peso, não por tom. */
+     O terracota é mais claro que o vermelho anterior, então a margem para
+     um tom "apagado" ficou ainda menor: a 0,93 o texto cai para 4,50:1,
+     no limite. O piso seguro passou para 0,92 — por isso os três níveis
+     ficam quase juntos e a hierarquia é conduzida por tamanho e peso,
+     não por tom. Não baixe estas opacidades. */
   --text:       #F2EECB;
-  --text-soft:  rgba(242, 238, 203, 0.93);
-  --text-mute:  rgba(242, 238, 203, 0.88);
+  --text-soft:  rgba(242, 238, 203, 0.96);
+  --text-mute:  rgba(242, 238, 203, 0.92);
 
   /* --- Linhas --- */
   --line:       rgba(242, 238, 203, 0.30);
@@ -362,7 +367,7 @@ p, li { text-wrap: pretty; }
   transition: background var(--t-base), border-color var(--t-base), padding var(--t-base), box-shadow var(--t-base);
 }
 .site-header.scrolled {
-  background: rgba(124, 42, 36, 0.9);
+  background: rgba(125, 53, 36, 0.9);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom-color: var(--line-soft);
@@ -421,7 +426,7 @@ p, li { text-wrap: pretty; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--butter);
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(92, 26, 14, 0.26);
   border: 1px solid var(--line-warm);
   border-radius: var(--radius-pill);
   padding: 0.45rem 1rem;
@@ -577,7 +582,9 @@ p, li { text-wrap: pretty; }
   width: 100%;
   padding: 1.4rem 1rem 0.55rem;
   min-height: 58px;
-  background: var(--cream);
+  /* Mais escuro que a página: o campo recua e o rótulo flutuante ganha
+     contraste — sobre o fundo puro ele ficava em 4,21:1. */
+  background: var(--bg-deepest);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   color: var(--text);
@@ -609,7 +616,7 @@ p, li { text-wrap: pretty; }
 .field input:focus {
   border-color: var(--butter);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(166, 59, 50, 0.12);
+  box-shadow: 0 0 0 3px rgba(168, 71, 48, 0.12);
 }
 .field input.is-invalid { border-color: #FFC9C0; background: rgba(255, 201, 192, 0.10); }
 .field input.is-valid { border-color: #BFE8D2; }
@@ -801,7 +808,7 @@ p, li { text-wrap: pretty; }
   place-items: center;
   border-radius: 50%;
   color: var(--paper);
-  background: rgba(124, 42, 36, 0.72);
+  background: rgba(125, 53, 36, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -810,7 +817,7 @@ p, li { text-wrap: pretty; }
 }
 .acao-carrossel:hover .carrossel-pausa,
 .carrossel-pausa:focus-visible { opacity: 1; }
-.carrossel-pausa:hover { background: rgba(124, 42, 36, 0.92); border-color: var(--paper); }
+.carrossel-pausa:hover { background: rgba(125, 53, 36, 0.92); border-color: var(--paper); }
 .carrossel-pausa .ico-play { display: none; }
 .acao-carrossel.esta-pausado .carrossel-pausa { opacity: 1; }
 .acao-carrossel.esta-pausado .carrossel-pausa .ico-pausa { display: none; }
@@ -1010,6 +1017,8 @@ p, li { text-wrap: pretty; }
 .faq-item.open .faq-a { grid-template-rows: 1fr; }
 .faq-a-inner { overflow: hidden; }
 .faq-a p { padding: 0 1.35rem 1.35rem; color: var(--text-soft); line-height: 1.7; font-size: 0.97rem; }
+/* Num fundo escuro, negrito precisa ser mais claro que o corpo — não igual. */
+.faq-a p strong { color: var(--text); font-weight: 600; }
 
 /* ============================================================
    BLOCO — URGÊNCIA (fundo preto)
@@ -1199,7 +1208,7 @@ p, li { text-wrap: pretty; }
   gap: 0.5rem;
   min-height: 50px;
   padding: 0.85rem 1.25rem;
-  background: rgba(124, 42, 36, 0.92);
+  background: rgba(125, 53, 36, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--paper);
@@ -1221,7 +1230,7 @@ body.cookie-visible .cta-fixo.visible { transform: translateY(calc(-1 * var(--co
 /* Cookies (diretriz 14) */
 .cookie-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 500;
-  background: rgba(124, 42, 36, 0.96);
+  background: rgba(125, 53, 36, 0.96);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   border-top: 1px solid var(--line);

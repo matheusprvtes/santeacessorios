@@ -386,7 +386,7 @@
     const pontFino = window.matchMedia('(hover: hover) and (pointer: fine)');
     const VELOCIDADE = 300;   // px/s — passo calmo, para dar tempo de ver
 
-    /* O corpo da formiga é o ícone enviado pela Santé, aplicado como
+    /* O corpo da formiga é o ícone enviado pela Sante, aplicado como
        máscara em `.btn-formiga i` (ver styles.css). O arquivo já sai do
        preparo recortado, em branco e girado para apontar em +X — que é a
        direção em que `offset-rotate: auto` alinha o elemento. */
@@ -743,7 +743,7 @@
     /* 7 — reenvio duplicado */
     const emailVal = form.querySelector('[name="email"]').value.trim().toLowerCase();
     if (duplicado(emailVal)) {
-      avisar('Você já está na Lista VIP Santé. Fique de olho no seu WhatsApp e e-mail.', 'ok');
+      avisar('Você já está na Lista VIP Sante. Fique de olho no seu WhatsApp e e-mail.', 'ok');
       return;
     }
 
@@ -778,7 +778,7 @@
     payload.token_humano = tokenHumano;
     if (tsToken) payload.turnstile_token = tsToken;
 
-    /* Pixels da Santé — disparam só se as tags estiverem instaladas */
+    /* Pixels da Sante — disparam só se as tags estiverem instaladas */
     if (typeof fbq === 'function') fbq('track', 'Lead');
     if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lista_vip', event_label: FUNIL });
     if (typeof dataLayer !== 'undefined' && dataLayer.push) {

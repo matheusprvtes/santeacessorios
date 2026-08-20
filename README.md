@@ -1,4 +1,4 @@
-# LP Lista VIP — Santé Acessórios
+# LP Lista VIP — Sante Acessórios
 
 Landing page estática de captação para a ação de 28 a 31/08/2026.
 **Sem build, sem framework, sem dependência.**
@@ -11,7 +11,7 @@ Site estático: suba a pasta e pronto. Na Vercel, *Add New → Project* → Fram
 | Arquivo | Função |
 |---|---|
 | `index.html` | A landing page (9 blocos da copy) |
-| `styles.css` | Design system da Santé + estilos da LP |
+| `styles.css` | Design system da Sante + estilos da LP |
 | `main.js` | Rolagem, contagem regressiva, FAQ, formulário e envio |
 | `obrigado.html` | Página de conversão (destino após o cadastro) |
 | `img/` | 7 fotos editoriais + logotipo |
@@ -26,16 +26,16 @@ Está como `https://lojasante.com.br/lista-vip` (placeholder). Troque em:
 - `index.html` → `canonical`, `og:url`, `og:image` e os `@id`/`url` do JSON-LD
 - `sitemap.xml` → a `<loc>` · `robots.txt` → a linha `Sitemap:`
 
-### 2. URL da Política de Privacidade da Santé  ← mais urgente
+### 2. URL da Política de Privacidade da Sante  ← mais urgente
 Os **4 links de privacidade** apontam hoje para a raiz `https://lojasante.com.br/`,
 porque a URL da política não veio nos arquivos. A diretriz 14 exige link visível e
 correto, e o texto de privacidade da própria copy manda consultá-la.
 Troque nos 4 pontos: consentimento do formulário, texto de privacidade, rodapé e
 barra de cookies. **Preferi a raiz a arriscar um caminho adivinhado que daria 404.**
 
-### 3. Pixels da Santé
+### 3. Pixels da Sante
 Os slots estão prontos e comentados no `index.html` (um no `<head>`, outro antes do
-`</body>`). Cole ali o GTM, o Meta Pixel e o GA4 da Santé. O `main.js` já dispara,
+`</body>`). Cole ali o GTM, o Meta Pixel e o GA4 da Sante. O `main.js` já dispara,
 **de forma condicional**, quando as tags existirem:
 
 | Evento | Dispara |
@@ -55,6 +55,17 @@ proteção é só visual.
 ### 5. CDN + WAF (diretriz 16)
 Aponte o domínio via Cloudflare e ative WAF + Bot Fight Mode.
 
+### 6. Fotos oficiais da Sante  ← bloqueado
+As 9 fotos em `img/` são editoriais de joalheria em fundo neutro, **não são material
+oficial da Sante**. Para trocá-las falta o arquivo: a loja
+(`lojasante.com.br`, plataforma Tiendanube) publica **apenas foto de produto em fundo
+branco**, sem nenhum editorial com modelo, e o CDN entrega no máximo **1024px**.
+Nenhuma das duas coisas serve para os retratos verticais que a LP usa — colar recorte
+de produto em fundo branco sobre o terracota quebraria o layout.
+
+O que resolve: os arquivos originais da campanha/lookbook. Com eles na pasta, a troca
+são poucos minutos, porque cada foto é referenciada por nome (`foto-sante-1` a `-9`).
+
 ---
 
 ## Decisões tomadas na produção
@@ -65,7 +76,7 @@ escrito. Os três pontos aparecem no hero, no bloco da ação e no bloco de faix
 se o número mudar, são 3 lugares no `index.html` mais o `obrigado.html`.
 
 **"Vem aí uma ação especial no formigueiro."** Mantive a chamada literal, como manda
-a diretriz 1. Vale confirmar com a Santé se "formigueiro" é intencional — para uma
+a diretriz 1. Vale confirmar com a Sante se "formigueiro" é intencional — para uma
 marca de acessórios a palavra destoa do resto da copy, mas não é papel do
 desenvolvimento reescrever.
 
@@ -77,38 +88,52 @@ uma regra que o formulário não pede.
 
 ## Paleta — esquema invertido
 
-O vermelho da marca é o **fundo** da página inteira; o amarelo claro é a **tinta**.
+O terracota da marca é o **fundo** da página inteira; o amarelo claro é a **tinta**.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--cream` | `#A63B32` | fundo padrão (o vermelho da marca) |
-| `--bg-deep` | `#93332B` | seções alternadas |
-| `--bg-deepest` | `#7C2A24` | urgência, rodapé, barra de cookies, modal |
+| `--cream` | `#A84730` | fundo padrão (o terracota da marca) |
+| `--bg-deep` | `#953F2B` | seções alternadas |
+| `--bg-deepest` | `#7D3524` | urgência, rodapé, cookies, modal e campos do formulário |
 | `--butter` | `#F2EECB` | texto, carimbos, ornamentos |
 | `--paper` | `#FFFFFF` | contorno e texto dos CTAs |
-| `--surface` | `rgba(255,255,255,.08)` | cartões sobre o vermelho |
+| `--surface` | `rgba(92,26,14,.20)` | cartões sobre o terracota |
 
-O ritmo entre seções vem de **camadas do mesmo vermelho**, não de trocar a família de
+O ritmo entre seções vem de **camadas do mesmo terracota**, não de trocar a família de
 cor. Os carimbos (selo do hero, tarja de período, numeração dos passos) invertem de
-novo: papel amarelo com tinta vermelha.
+novo: papel amarelo com tinta terracota.
 
 ### CTAs: só contorno
 
-Sem preenchimento, traço fino branco. Num fundo inteiramente vermelho, o branco puro é
+Sem preenchimento, traço fino branco. Num fundo inteiramente terracota, o branco puro é
 o valor mais claro da página — o botão se destaca por **luminosidade**, não por área de
 cor, e cumpre a diretriz 8 sem bloco sólido. O hover aplica uma lavada de 12% apenas
 como retorno ao toque.
 
+### ⚠️ Os cartões escurecem, nunca clareiam
+
+Esta é a regra menos óbvia do arquivo. O terracota `#A84730` é **mais claro** que o
+vermelho usado antes, e a tinta é clara — então qualquer véu branco por cima do fundo
+aproxima cartão e texto e derruba o contraste. Com 10% de branco, até o amarelo em
+opacidade **cheia** cai para 4,07:1 e reprova.
+
+Por isso `--surface`, `--sand` e `--sand-deep` são véus **escuros** (`rgba(92,26,14,…)`):
+o cartão recua, o texto salta. Pelo mesmo motivo os campos do formulário usam
+`--bg-deepest` em vez do fundo da página — sobre o fundo puro, o rótulo flutuante
+ficava em 4,21:1.
+
 ### ⚠️ Não há espaço para "texto apagado"
 
-Sobre um vermelho saturado o tom secundário some rápido: a 0,68 de opacidade o texto
-cai para **3,36:1** e reprova. O piso que passa nos três fundos é **0,88** — por isso
-`--text`, `--text-soft` e `--text-mute` ficam próximos (100% / 93% / 88%) e a hierarquia
-passa a ser conduzida por **tamanho e peso**, não por tom. Não baixe essas opacidades.
+A margem para um tom secundário é ainda menor do que era no vermelho: a 0,93 de
+opacidade o texto cai para **4,50:1**, no limite. O piso seguro é **0,92** — por isso
+`--text`, `--text-soft` e `--text-mute` ficam quase juntos (100% / 96% / 92%) e a
+hierarquia é conduzida por **tamanho e peso**, não por tom. Não baixe essas opacidades.
 
-Contraste conferido em 15 pares, todos acima de 4,5:1. O logotipo original é um wordmark
-preto (2,2:1 sobre o vermelho): ele recebe `filter: brightness(0) invert(1)` no header e
-no rodapé, o que força branco puro seja qual for o arquivo de origem.
+Contraste medido no pixel — o texto é apagado, a página é fotografada e a cor real do
+fundo é lida atrás de cada trecho, o que também cobre gradientes e sobreposições. Os
+**131 textos passam no AA**, pior caso 4,68:1. O logotipo original é um wordmark preto
+(2,0:1 sobre o terracota): ele recebe `filter: brightness(0) invert(1)` no header e no
+rodapé, o que força branco puro seja qual for o arquivo de origem.
 
 ## Carrossel infinito (seção "A ação")
 
@@ -157,7 +182,7 @@ o botão dentro do modal, que mede zero enquanto fechado, ganha seu caminho ao a
 
 ### O ícone
 
-`img/formiga.png` (128×93, 7,4 KB) vem do arquivo enviado pela Santé, preparado assim:
+`img/formiga.png` (128×93, 7,4 KB) vem do arquivo enviado pela Sante, preparado assim:
 recortado (o original tinha 512×512 com a formiga ocupando só 316×437 no centro),
 pintado de branco com o alfa preservado e **girado 90°** — o desenho aponta para o
 norte e o caminho espera +X, a direção que `offset-rotate: auto` alinha.

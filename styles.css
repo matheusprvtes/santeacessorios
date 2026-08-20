@@ -1191,7 +1191,7 @@ p, li { text-wrap: pretty; }
   position: fixed;
   bottom: calc(1rem + var(--safe-b));
   left: calc(1rem + var(--safe-l));
-  right: calc(4.9rem + var(--safe-r));
+  right: calc(1rem + var(--safe-r));
   z-index: 95;
   display: flex;
   align-items: center;
@@ -1217,22 +1217,6 @@ p, li { text-wrap: pretty; }
 .cta-fixo.visible { transform: translateY(0); }
 body.cookie-visible .cta-fixo.visible { transform: translateY(calc(-1 * var(--cookie-h, 0px))); }
 @media (min-width: 900px) { .cta-fixo { display: none; } }
-
-.wa-float {
-  position: fixed;
-  right: calc(1.15rem + var(--safe-r));
-  bottom: calc(1.15rem + var(--safe-b));
-  z-index: 96;
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  background: #25D366;
-  color: #fff;
-  box-shadow: 0 10px 26px -8px rgba(37,211,102,0.6);
-  transition: transform var(--t-base), bottom 0.4s ease;
-}
-.wa-float:hover { transform: scale(1.08); }
-body.cookie-visible .wa-float { bottom: calc(1.15rem + var(--safe-b) + var(--cookie-h, 0px)); }
 
 /* Cookies (diretriz 14) */
 .cookie-bar {
@@ -1332,10 +1316,9 @@ body.cookie-visible { padding-bottom: var(--cookie-h, 0px); }
   scroll-margin-top: 0;
 }
 
-/* Enquanto o modal está aberto: fundo travado e flutuantes fora do caminho */
+/* Enquanto o modal está aberto: fundo travado e o CTA fixo fora do caminho */
 body.modal-aberto { overflow: hidden; }
-body.modal-aberto .cta-fixo,
-body.modal-aberto .wa-float { display: none; }
+body.modal-aberto .cta-fixo { display: none; }
 
 /* Acima de 900px o modal não existe e o formulário volta ao hero */
 @media (min-width: 900px) {
@@ -1415,6 +1398,6 @@ body.modal-aberto .wa-float { display: none; }
 }
 
 @media print {
-  .site-header, .cta-fixo, .wa-float, .cookie-bar, .form-card { display: none !important; }
+  .site-header, .cta-fixo, .cookie-bar, .form-card { display: none !important; }
   body { background: #fff; color: #000; }
 }

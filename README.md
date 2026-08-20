@@ -264,4 +264,4 @@ Auditado em 320 / 360 / 390 / 430 / 768 / 1280 / 1920px nas duas páginas.
   `aspect-ratio` nas regras `.hero-art img`, `.acao-foto img` e `.galeria img`.
 - Todos os CTAs têm `id` e `data-cta` para mapear eventos sem tocar no código:
   `header`, `hero`, `formulario`, `por-que`, `faixas`, `urgencia`, `final`,
-  `final-alternativo`, `flutuante-mobile`, `whatsapp-float`.
+  `final-alternativo`, `flutuante-mobile`.

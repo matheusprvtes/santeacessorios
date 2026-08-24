@@ -13,8 +13,10 @@
      CONFIGURAÇÃO — ajuste aqui, não no meio do código
      ============================================================ */
 
-  /* Webhook do n8n da agência; `funil` separa este fluxo dos demais */
-  const WEBHOOK_URL = 'https://n-8-n-n8n.rdbtlj.easypanel.host/webhook/5137cdf9-e97b-48b0-93c5-5d27bd5fc49b';
+  /* Endpoint dedicado da Sante no n8n. Antes este formulário caía no
+     webhook compartilhado da agência, separado apenas pelo campo `funil`;
+     `funil` e `cliente` seguem no payload como metadado. */
+  const WEBHOOK_URL = 'https://n-8-n-n8n.rdbtlj.easypanel.host/webhook/santeacessorios-formulario-lista-vip';
   const FUNIL = 'sante';
 
   /* Cloudflare Turnstile (diretriz 15). Vazio = segue com honeypot

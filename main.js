@@ -23,10 +23,6 @@
      + análise comportamental, sem quebrar nada. */
   const TURNSTILE_SITEKEY = '';
 
-  /* Vazio = a confirmação aparece dentro do próprio formulário, sem sair
-     da página. Preencha com 'obrigado.html' para voltar a redirecionar. */
-  const REDIRECT_OK = '';
-
   /* Grupo de WhatsApp da Lista VIP. A confirmação aparece primeiro, dentro
      do formulário, e só depois a pessoa é levada ao grupo — sem esse
      intervalo ela sairia da página sem ler que o cadastro deu certo.
@@ -787,13 +783,6 @@
     payload.token_humano = tokenHumano;
     if (tsToken) payload.turnstile_token = tsToken;
 
-    /* Pixels da Sante — disparam só se as tags estiverem instaladas */
-    if (typeof fbq === 'function') fbq('track', 'Lead');
-    if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lista_vip', event_label: FUNIL });
-    if (typeof dataLayer !== 'undefined' && dataLayer.push) {
-      dataLayer.push({ event: 'lista_vip_cadastro', funil: FUNIL });
-    }
-
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 12000);
@@ -807,7 +796,17 @@
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
 
       registrar(emailVal);
-      if (REDIRECT_OK) { window.location.href = REDIRECT_OK; return; }
+
+      /* Conversão — só aqui. Deste ponto em diante o webhook já
+         respondeu com sucesso e o lead está efetivamente cadastrado.
+         Antes estas chamadas ficavam acima do try e disparavam mesmo
+         quando o envio falhava, inflando a conversão. */
+      if (typeof fbq === 'function') fbq('track', 'Lead');
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lista_vip', event_label: FUNIL });
+      if (typeof dataLayer !== 'undefined' && dataLayer.push) {
+        dataLayer.push({ event: 'lista_vip_cadastro', funil: FUNIL });
+      }
+
       form.hidden = true;
       if (sucesso) sucesso.hidden = false;
 

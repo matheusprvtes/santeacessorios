@@ -38,9 +38,29 @@
 
 <!-- ============================================================
      SLOT <head> PARA TAGS DA SANTÉ (diretriz 7)
-     Cole aqui o Google Tag Manager, o Meta Pixel e o GA4 da Sante.
+     Cole aqui o Google Tag Manager e o GA4 da Sante.
      Todos os CTAs já têm id e data-cta para mapeamento de eventos.
      ============================================================ -->
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '229637491468499');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+
+<!-- O evento Lead NÃO fica aqui: ele é disparado pelo main.js, e só
+     depois que o webhook responde com sucesso. No carregamento da
+     página ele contaria cada visita como conversão. -->
 
 
 <!-- ============================================================
@@ -708,6 +728,11 @@
 </div>
 
 <script src="main.js" defer></script>
+
+<!-- Meta Pixel Code (noscript) -->
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=229637491468499&ev=PageView&noscript=1" alt="" /></noscript>
+<!-- End Meta Pixel Code (noscript) -->
 
 <!-- ============================================================
      SLOT </body> PARA TAGS DA SANTÉ (diretriz 7)

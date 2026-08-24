@@ -13,7 +13,6 @@ Site estático: suba a pasta e pronto. Na Vercel, *Add New → Project* → Fram
 | `index.html` | A landing page (9 blocos da copy) |
 | `styles.css` | Design system da Sante + estilos da LP |
 | `main.js` | Rolagem, contagem regressiva, FAQ, formulário e envio |
-| `obrigado.html` | Página de conversão (destino após o cadastro) |
 | `img/` | 7 fotos editoriais + logotipo |
 | `favicon.svg` · `robots.txt` · `sitemap.xml` · `site.webmanifest` | Suporte |
 
@@ -73,7 +72,7 @@ são poucos minutos, porque cada foto é referenciada por nome (`foto-sante-1` a
 **Frete grátis: R$ 249 em todos os pontos.** A copy trazia `R$ 249` no hero mas
 `[CONFIRMAR VALOR FINAL]` nos blocos 2 e 6. Uniformizei pelo valor que já estava
 escrito. Os três pontos aparecem no hero, no bloco da ação e no bloco de faixas —
-se o número mudar, são 3 lugares no `index.html` mais o `obrigado.html`.
+se o número mudar, são 3 lugares no `index.html`.
 
 **"Vem aí uma ação especial no formigueiro."** Mantive a chamada literal, como manda
 a diretriz 1. Vale confirmar com a Sante se "formigueiro" é intencional — para uma
@@ -235,9 +234,10 @@ Campos exatamente os da copy: **Primeiro nome · WhatsApp com DDD · E-mail**,
 mais a autorização LGPD (obrigatória, nunca pré-marcada).
 
 ```js
-const WEBHOOK_URL = '…/webhook/5137cdf9-…';  // n8n da agência
+const WEBHOOK_URL = '…/webhook/santeacessorios-formulario-lista-vip';
 const FUNIL = 'sante';
-const REDIRECT_OK = 'obrigado.html';          // vazio = sucesso inline
+const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD';
+const ESPERA_GRUPO_MS = 2200;                 // tempo de leitura da confirmação
 ```
 
 Payload: os 3 campos + `consentimento` + `utm_*`/`gclid`/`fbclid` + `funil`,

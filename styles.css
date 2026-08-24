@@ -727,11 +727,12 @@ p, li { text-wrap: pretty; }
   margin: 1.35rem 0;
   text-align: left;
 }
+/* Bloco, e não flex: como o texto do item mistura nós soltos com
+   <strong>, cada pedaço virava uma coluna e a frase se quebrava.
+   O marcador vira absoluto e a frase volta a correr inline. */
 .form-success-passos li {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  padding: 0.6rem 0.85rem;
+  position: relative;
+  padding: 0.6rem 0.85rem 0.6rem 1.75rem;
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
@@ -743,13 +744,25 @@ p, li { text-wrap: pretty; }
 }
 .form-success-passos li::before {
   content: '';
-  flex: 0 0 auto;
+  position: absolute;
+  left: 0.85rem;
+  top: 1.06rem;
   width: 6px; height: 6px;
-  margin-top: 0.5rem;
   border-radius: 50%;
   background: var(--butter);
 }
 .form-success-passos strong { color: var(--text); font-weight: 600; }
+
+/* Dois botões empilhados: o do grupo é a ação principal, o do
+   Instagram vem depois como alternativa. */
+.form-success .btn { width: 100%; }
+.form-success .btn-outline { margin-top: 0.55rem; }
+.form-success-nota {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-mute);
+}
 
 /* ============================================================
    BLOCO — A AÇÃO

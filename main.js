@@ -25,6 +25,13 @@
      da página. Preencha com 'obrigado.html' para voltar a redirecionar. */
   const REDIRECT_OK = '';
 
+  /* Grupo de WhatsApp da Lista VIP. A confirmação aparece primeiro, dentro
+     do formulário, e só depois a pessoa é levada ao grupo — sem esse
+     intervalo ela sairia da página sem ler que o cadastro deu certo.
+     Vazio desliga o redirecionamento e mantém só o botão. */
+  const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD';
+  const ESPERA_GRUPO_MS = 2200;
+
   const REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
@@ -801,6 +808,14 @@
       if (REDIRECT_OK) { window.location.href = REDIRECT_OK; return; }
       form.hidden = true;
       if (sucesso) sucesso.hidden = false;
+
+      /* Leva ao grupo depois que a confirmação já está na tela. Se o
+         navegador bloquear a troca de página, o botão continua ali. */
+      if (GRUPO_WHATSAPP) {
+        window.setTimeout(function () {
+          window.location.href = GRUPO_WHATSAPP;
+        }, ESPERA_GRUPO_MS);
+      }
 
     } catch (err) {
       /* Diretriz 16 — mensagem amigável, nunca o erro cru */

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#A84730" />
 
 <title>Lista VIP Sante — até 20% OFF na ação de 28 a 31/08 | Sante Acessórios</title>
-<meta name="description" content="Entre para a Lista VIP Sante e receba o aviso de abertura da ação: 10% OFF a partir de R$ 175, 15% a partir de R$ 225 e 20% a partir de R$ 299. O cadastro é gratuito." />
+<meta name="description" content="Entre no grupo de WhatsApp da Lista VIP Sante e receba o aviso de abertura da ação: 10% OFF a partir de R$ 175, 15% a partir de R$ 225 e 20% a partir de R$ 299. Entrar é gratuito." />
 <meta name="author" content="Sante Acessórios" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content="Sante Acessórios" />
 <meta property="og:title" content="Até 20% OFF: entre para a Lista VIP Sante" />
-<meta property="og:description" content="Cadastre-se para ter acesso à condição especial da Sante. O cadastro é gratuito e não obriga você a realizar uma compra." />
+<meta property="og:description" content="Entre no grupo de WhatsApp e tenha acesso à condição especial da Sante. Entrar é gratuito e não obriga você a realizar uma compra." />
 <meta property="og:url" content="https://lojasante.com.br/lista-vip" />
 <meta property="og:image" content="https://lojasante.com.br/lista-vip/img/foto-sante-1.webp" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -58,9 +58,9 @@ fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
 
-<!-- O evento Lead NÃO fica aqui: ele é disparado pelo main.js, e só
-     depois que o webhook responde com sucesso. No carregamento da
-     página ele contaria cada visita como conversão. -->
+<!-- O evento Lead NÃO fica aqui: ele é disparado pelo main.js, no
+     clique que leva ao grupo. No carregamento da página ele contaria
+     cada visita como conversão. -->
 
 
 <!-- ============================================================
@@ -103,17 +103,17 @@ fbq('track', 'PageView');
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Preciso pagar para entrar?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Não. O cadastro é gratuito." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Entrar no grupo é gratuito." } },
         { "@type": "Question", "name": "Sou obrigada a comprar?",
           "acceptedAnswer": { "@type": "Answer", "text": "Não. Você entra para receber as informações e decide se a condição faz sentido para você." } },
         { "@type": "Question", "name": "Entrar na lista reserva produtos?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Não. O cadastro não reserva peças. A disponibilidade dependerá do estoque no momento da compra." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Entrar no grupo não reserva peças. A disponibilidade dependerá do estoque no momento da compra." } },
         { "@type": "Question", "name": "Quais produtos participarão?",
           "acceptedAnswer": { "@type": "Answer", "text": "A condição será válida para os produtos participantes disponíveis em estoque durante a ação." } },
         { "@type": "Question", "name": "O desconto acumula com sale, Pix ou outros cupons?",
           "acceptedAnswer": { "@type": "Answer", "text": "Os descontos progressivos da ação acumulam com o desconto do Pix. Já o sale, o cupom de primeira compra e os demais cupons não são cumulativos com a ação." } },
         { "@type": "Question", "name": "Como vou receber o acesso?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Você receberá as informações e o aviso de abertura pelo canal informado no cadastro." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Você receberá as informações e o aviso de abertura pelo grupo de WhatsApp." } },
         { "@type": "Question", "name": "Quando a ação acontecerá?",
           "acceptedAnswer": { "@type": "Answer", "text": "De 28/08/2026, às 12h, até 31/08/2026, às 12h." } }
       ]
@@ -134,8 +134,8 @@ fbq('track', 'PageView');
       <img src="img/logo-sante.webp" alt="Sante Acessórios" width="480" height="190" fetchpriority="high" />
     </a>
     <div class="header-actions">
-      <a href="#formulario" class="btn btn-primary btn-sm" id="cta-header" data-cta="header">
-        Quero entrar na Lista VIP
+      <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-primary btn-sm" id="cta-header" data-cta="header">
+        Entrar no grupo
       </a>
     </div>
   </div>
@@ -145,7 +145,7 @@ fbq('track', 'PageView');
 <main id="conteudo">
 
   <!-- ============================================================
-       HERO + FORMULÁRIO
+       HERO
        ============================================================ -->
   <section class="hero" id="topo">
     <div class="container hero-grid">
@@ -160,8 +160,13 @@ fbq('track', 'PageView');
           Até <span class="nobreak"><span class="off">20% OFF</span>:</span> entre para a Lista VIP Sante
         </h1>
 
+      </div>
+
+      <!-- Coluna da oferta: no desktop fica à direita do título; no mobile
+           segue logo abaixo dele, na ordem natural do documento. -->
+      <div class="hero-oferta">
         <p class="hero-sub reveal" data-delay="120">
-          Cadastre-se para ter acesso à condição especial da Sante:
+          Entre no grupo de WhatsApp e garanta acesso à condição especial da Sante:
         </p>
 
         <div class="tiers-inline reveal" data-delay="160">
@@ -176,118 +181,9 @@ fbq('track', 'PageView');
         </p>
 
         <div class="hero-actions reveal" data-delay="240">
-          <a href="#formulario" class="btn btn-primary" id="cta-hero" data-cta="hero">
-            Quero entrar na Lista VIP
+          <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-primary" id="cta-hero" data-cta="hero">
+            Quero entrar no grupo
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- FORMULÁRIO -->
-      <div class="form-card reveal reveal--scale" data-delay="180" id="formulario">
-        <h2 class="form-title" id="formTitulo">Entre para a Lista VIP Sante</h2>
-        <p class="form-intro">Leva menos de um minuto.</p>
-
-        <form id="listaForm" novalidate autocomplete="on">
-          <div class="form-grid">
-
-            <div class="field">
-              <input type="text" id="f-nome" name="nome" placeholder=" " required
-                     minlength="2" maxlength="40" autocomplete="given-name" aria-describedby="err-nome" />
-              <label for="f-nome">Primeiro nome</label>
-              <svg class="field-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <p class="field-error" id="err-nome" data-error-for="nome" role="alert" hidden></p>
-            </div>
-
-            <div>
-              <div class="field-phone">
-                <span class="prefix"><span aria-hidden="true">🇧🇷</span> +55</span>
-                <div class="field">
-                  <input type="tel" id="f-whatsapp" name="whatsapp" placeholder=" " required
-                         maxlength="16" inputmode="tel" autocomplete="tel-national" aria-describedby="err-whatsapp" />
-                  <label for="f-whatsapp">WhatsApp com DDD</label>
-                </div>
-              </div>
-              <p class="field-error" id="err-whatsapp" data-error-for="whatsapp" role="alert" hidden></p>
-            </div>
-
-            <div class="field">
-              <input type="email" id="f-email" name="email" placeholder=" " required
-                     maxlength="120" autocomplete="email" aria-describedby="err-email" />
-              <label for="f-email">E-mail</label>
-              <svg class="field-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <p class="field-error" id="err-email" data-error-for="email" role="alert" hidden></p>
-            </div>
-
-          </div>
-
-          <!-- Consentimento LGPD — nunca pré-marcado (diretriz 14) -->
-          <label class="form-consent" data-consent-label>
-            <input type="checkbox" name="consentimento" value="sim" required />
-            <span>
-              Autorizo a Sante a entrar em contato e a me enviar comunicações sobre esta ação,
-              novidades, lançamentos e ofertas pelos canais informados, e li a
-              <a href="https://lojasante.com.br/" target="_blank" rel="noopener">Política de Privacidade</a>.
-            </span>
-          </label>
-          <p class="field-error" data-error-for="consentimento" role="alert" hidden></p>
-
-          <!-- Honeypots anti-bot (diretriz 15) -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="f-sobrenome-extra">Não preencha este campo</label>
-            <input type="text" id="f-sobrenome-extra" name="sobrenome_extra" tabindex="-1" autocomplete="off" />
-            <label for="f-confirme-email">Deixe em branco</label>
-            <input type="email" id="f-confirme-email" name="confirme_email" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="turnstile-slot" id="turnstileSlot"></div>
-
-          <button type="submit" class="btn btn-primary btn-block" id="cta-form" data-cta="formulario" style="margin-top:1.1rem">
-            Finalizar Inscrição
-          </button>
-
-          <p class="form-nota">O cadastro é gratuito e não obriga você a realizar uma compra.</p>
-
-          <p class="form-privacidade">
-            Usaremos seus dados para enviar informações sobre esta ação e comunicações da Sante —
-            novidades, lançamentos e ofertas — pelos canais que você autorizar.
-            Você poderá sair da lista e solicitar a interrupção dos envios a qualquer momento.
-            Consulte a <a href="https://lojasante.com.br/" target="_blank" rel="noopener">Política de Privacidade</a>
-            da Sante para saber como seus dados são utilizados e quais são os seus direitos.
-          </p>
-
-          <div class="form-alert form-alert--error" id="formAlert" role="alert" hidden>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span id="formAlertText"></span>
-          </div>
-        </form>
-
-        <!-- Confirmação no lugar do formulário, sem sair da página.
-             role="status" faz o leitor de tela anunciar sem roubar o foco. -->
-        <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
-          <div class="form-success-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
-          </div>
-          <h3>Você está na Lista VIP Sante!</h3>
-          <p>Estamos te levando para o grupo de WhatsApp da Lista VIP — é por lá que a ação abre.</p>
-
-          <ul class="form-success-passos">
-            <li>Ação de <strong>28/08, às 12h</strong>, até <strong>31/08, às 12h</strong>.</li>
-            <li>Até <strong>20% OFF</strong> conforme o valor da sua seleção.</li>
-            <li>Frete grátis a partir de <strong>R$ 249</strong>.</li>
-          </ul>
-
-          <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-primary" id="ctaGrupo"
-             rel="noopener" data-cta="sucesso-grupo">
-            Entrar no grupo de WhatsApp
-          </a>
-          <p class="form-success-nota">Se o grupo não abrir sozinho, toque no botão acima.</p>
-
-          <a href="https://www.instagram.com/santeacessorios/" class="btn btn-outline btn-sm"
-             target="_blank" rel="noopener" data-cta="sucesso-instagram">
-            Seguir a Sante no Instagram
           </a>
         </div>
       </div>
@@ -392,8 +288,8 @@ fbq('track', 'PageView');
         <p class="section-sub" style="margin-top:1rem"><strong>Entrar é gratuito e você não é obrigada a comprar.</strong></p>
 
         <div style="margin-top:2rem">
-          <a href="#formulario" class="btn btn-primary" id="cta-porque" data-cta="por-que">
-            Quero entrar na Lista VIP
+          <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-primary" id="cta-porque" data-cta="por-que">
+            Quero entrar no grupo
           </a>
         </div>
       </div>
@@ -421,9 +317,8 @@ fbq('track', 'PageView');
       </div>
 
       <ol class="passos">
-        <li class="passo reveal"><p>Preencha seu <strong>nome</strong> e seu <strong>melhor contato</strong>.</p></li>
-        <li class="passo reveal" data-delay="70"><p>Entre para a <strong>Lista VIP Sante</strong>.</p></li>
-        <li class="passo reveal" data-delay="140"><p>Nos dias anteriores à ação, receba <strong>inspirações e informações importantes</strong>.</p></li>
+        <li class="passo reveal"><p>Toque no botão e <strong>entre no grupo de WhatsApp</strong> da Lista VIP.</p></li>
+        <li class="passo reveal" data-delay="70"><p>Nos dias anteriores à ação, receba <strong>inspirações e informações importantes</strong>.</p></li>
         <li class="passo reveal" data-delay="210"><p>No dia da abertura, receba o <strong>acesso à loja</strong>.</p></li>
         <li class="passo reveal" data-delay="280"><p>Escolha suas peças favoritas disponíveis em estoque e aproveite o <strong>desconto correspondente ao valor do seu pedido</strong>.</p></li>
       </ol>
@@ -496,8 +391,8 @@ fbq('track', 'PageView');
       <p class="faixa-frete reveal" data-delay="220">+ Frete Grátis a partir de R$ 249</p>
 
       <div class="reveal" data-delay="260" style="text-align:center; margin-top:clamp(2rem,5vw,3rem)">
-        <a href="#formulario" class="btn btn-primary" id="cta-faixas" data-cta="faixas">
-          Quero entrar na Lista VIP
+        <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-primary" id="cta-faixas" data-cta="faixas">
+          Garantir meu acesso ao grupo
         </a>
       </div>
     </div>
@@ -519,7 +414,7 @@ fbq('track', 'PageView');
             <span>Preciso pagar para entrar?</span>
             <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
           </button></h3>
-          <div class="faq-a" id="faq-1" role="region"><div class="faq-a-inner"><p>Não. O cadastro é gratuito.</p></div></div>
+          <div class="faq-a" id="faq-1" role="region"><div class="faq-a-inner"><p>Não. Entrar no grupo é gratuito.</p></div></div>
         </article>
 
         <article class="faq-item reveal" data-delay="50">
@@ -535,7 +430,7 @@ fbq('track', 'PageView');
             <span>Entrar na lista reserva produtos?</span>
             <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
           </button></h3>
-          <div class="faq-a" id="faq-3" role="region"><div class="faq-a-inner"><p>Não. O cadastro não reserva peças. A disponibilidade dependerá do estoque no momento da compra.</p></div></div>
+          <div class="faq-a" id="faq-3" role="region"><div class="faq-a-inner"><p>Não. Entrar no grupo não reserva peças. A disponibilidade dependerá do estoque no momento da compra.</p></div></div>
         </article>
 
         <article class="faq-item reveal" data-delay="150">
@@ -559,7 +454,7 @@ fbq('track', 'PageView');
             <span>Como vou receber o acesso?</span>
             <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
           </button></h3>
-          <div class="faq-a" id="faq-6" role="region"><div class="faq-a-inner"><p>Você receberá as informações e o aviso de abertura pelo canal informado no cadastro.</p></div></div>
+          <div class="faq-a" id="faq-6" role="region"><div class="faq-a-inner"><p>Você receberá as informações e o aviso de abertura pelo grupo de WhatsApp.</p></div></div>
         </article>
 
         <article class="faq-item reveal" data-delay="300">
@@ -606,8 +501,8 @@ fbq('track', 'PageView');
           Não há garantia de reposição durante a campanha.
         </p>
         <div style="margin-top:0.5rem">
-          <a href="#formulario" class="btn btn-outline" id="cta-urgencia" data-cta="urgencia">
-            Quero entrar na Lista VIP
+          <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-outline" id="cta-urgencia" data-cta="urgencia">
+            Entrar no grupo
           </a>
         </div>
       </div>
@@ -628,11 +523,11 @@ fbq('track', 'PageView');
           peças favoritas quando a ação começar.
         </p>
         <div class="cta-final-actions">
-          <a href="#formulario" class="btn btn-primary" id="cta-final" data-cta="final">
-            Quero entrar na Lista VIP
+          <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-primary" id="cta-final" data-cta="final">
+            Garantir meu acesso ao grupo
           </a>
-          <a href="#formulario" class="btn btn-outline" id="cta-final-alt" data-cta="final-alternativo">
-            Quero entrar na Lista VIP
+          <a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="btn btn-outline" id="cta-final-alt" data-cta="final-alternativo">
+            Entrar no grupo
           </a>
         </div>
       </div>
@@ -691,26 +586,9 @@ fbq('track', 'PageView');
   </div>
 </footer>
 
-<!-- ============================================================
-     MODAL DO FORMULÁRIO (só mobile)
-     O formulário NÃO é duplicado: o main.js move o mesmo nó para
-     dentro de #modalCorpo abaixo de 900px e o devolve ao hero acima
-     disso. Dois formulários no DOM significariam ids repetidos e
-     dois envios possíveis.
-     ============================================================ -->
-<div class="modal-form" id="modalForm" hidden>
-  <div class="modal-fundo" data-modal-fechar></div>
-  <div class="modal-painel" role="dialog" aria-modal="true" aria-labelledby="formTitulo">
-    <button type="button" class="modal-fechar" data-modal-fechar aria-label="Fechar formulário">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <div class="modal-corpo" id="modalCorpo"></div>
-  </div>
-</div>
-
 <!-- ========== FLUTUANTES ========== -->
-<a href="#formulario" class="cta-fixo" id="ctaFixo" data-cta="flutuante-mobile">
-  Quero entrar na Lista VIP
+<a href="https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD" class="cta-fixo" id="ctaFixo" data-cta="flutuante-mobile">
+  Quero entrar no grupo
 </a>
 
 <!-- ========== COOKIES (diretriz 14) ========== -->

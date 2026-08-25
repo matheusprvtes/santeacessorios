@@ -1350,8 +1350,10 @@ body.modal-aberto .cta-fixo { display: none; }
 /* Evita o piscar do formulário no hero antes do JS movê-lo para o modal.
    Com JS desligado a regra não vale, e o formulário segue inline e usável
    — a âncora dos CTAs continua levando até ele (diretriz 16). */
+/* No mobile a oferta é a continuação natural do título: sem moldura
+   nem separação, para não parecer outro bloco. */
 @media (max-width: 899px) {
-  .js .hero-grid > .form-card { display: none; }
+  .hero-oferta { margin-top: -0.75rem; }
 }
 
 /* ---------- UTILITÁRIOS ---------- */
@@ -1378,7 +1380,12 @@ body.modal-aberto .cta-fixo { display: none; }
 }
 
 @media (min-width: 900px) {
-  .hero-grid { grid-template-columns: 1.02fr 0.98fr; }
+  /* Duas colunas: título à esquerda, faixas de desconto e CTA à direita.
+     Alinhadas pelo topo — centralizadas, a coluna mais curta flutuaria
+     no meio da mais alta. */
+  .hero-grid { grid-template-columns: 1.02fr 0.98fr; align-items: start; }
+  .hero-title { margin-bottom: 0; }
+  .hero-oferta { padding-top: 0.35rem; }
   .acao-grid { grid-template-columns: 0.9fr 1.1fr; }
   .porque-grid { grid-template-columns: 1.05fr 0.95fr; }
   .urgencia-grid { grid-template-columns: 1fr 1fr; }

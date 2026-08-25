@@ -2,8 +2,9 @@
    SANTÉ ACESSÓRIOS — LP Lista VIP | main.js
    Agência Rei
    ------------------------------------------------------------
-   Rolagem, contagem regressiva, FAQ, validação inline do
-   formulário, blindagem anti-spam e envio ao CRM.
+   Rolagem, contagem regressiva, FAQ, galeria, carrossel, a
+   formiga dos botões e o evento de conversão do clique no grupo.
+   A página não tem formulário: os CTAs vão direto ao WhatsApp.
    ============================================================ */
 
 (() => {
@@ -13,22 +14,12 @@
      CONFIGURAÇÃO — ajuste aqui, não no meio do código
      ============================================================ */
 
-  /* Endpoint dedicado da Sante no n8n. Antes este formulário caía no
-     webhook compartilhado da agência, separado apenas pelo campo `funil`;
-     `funil` e `cliente` seguem no payload como metadado. */
-  const WEBHOOK_URL = 'https://n-8-n-n8n.rdbtlj.easypanel.host/webhook/santeacessorios-formulario-lista-vip';
+  /* Rótulo do funil, usado nos eventos de conversão. */
   const FUNIL = 'sante';
 
-  /* Cloudflare Turnstile (diretriz 15). Vazio = segue com honeypot
-     + análise comportamental, sem quebrar nada. */
-  const TURNSTILE_SITEKEY = '';
-
-  /* Grupo de WhatsApp da Lista VIP. A confirmação aparece primeiro, dentro
-     do formulário, e só depois a pessoa é levada ao grupo — sem esse
-     intervalo ela sairia da página sem ler que o cadastro deu certo.
-     Vazio desliga o redirecionamento e mantém só o botão. */
-  const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD';
-  const ESPERA_GRUPO_MS = 2200;
+  /* A página não tem mais formulário: os CTAs levam direto ao grupo de
+     WhatsApp, e o link fica no href de cada botão no HTML. Não há
+     webhook, validação nem envio a partir daqui. */
 
   const REDUZIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -67,20 +58,11 @@
     });
   }
 
-  /* CTA fixo no mobile — some quando o formulário está à vista */
+  /* CTA fixo no mobile — entra depois da primeira dobra */
   const ctaFixo = document.getElementById('ctaFixo');
-  const formCard = document.getElementById('formulario');
   if (ctaFixo) {
     tarefas.push((y, vh) => {
-      /* Quando o formulário virou modal ele não está na página: aí o CTA
-         fixo é o único caminho até ele e deve aparecer sempre. */
-      const noModal = formCard && formCard.closest('#modalForm') !== null;
-      let formVisivel = false;
-      if (formCard && !noModal) {
-        const r = formCard.getBoundingClientRect();
-        formVisivel = r.top < vh && r.bottom > 0;
-      }
-      ctaFixo.classList.toggle('visible', y > vh * 0.7 && !formVisivel);
+      ctaFixo.classList.toggle('visible', y > vh * 0.7);
     });
   }
 
@@ -284,97 +266,6 @@
   }
 
   /* ============================================================
-     MODAL DO FORMULÁRIO (só abaixo de 900px)
-     O mesmo nó do formulário é movido para dentro do modal e
-     devolvido ao hero conforme a largura. Nada é duplicado: dois
-     formulários no DOM significariam ids repetidos e dois envios.
-     Mover o nó preserva os listeners, que ficam no elemento.
-     ============================================================ */
-  const modal = document.getElementById('modalForm');
-  const modalCorpo = document.getElementById('modalCorpo');
-  const cartaoForm = document.getElementById('formulario');
-  const mqMobile = window.matchMedia('(max-width: 899px)');
-
-  if (modal && modalCorpo && cartaoForm) {
-    const hostHero = cartaoForm.parentElement;
-    const ancoraHero = cartaoForm.nextElementSibling;   // .hero-art
-    let ultimoGatilho = null;
-
-    const paraModal = () => {
-      if (cartaoForm.parentElement !== modalCorpo) modalCorpo.appendChild(cartaoForm);
-    };
-    const paraHero = () => {
-      if (cartaoForm.parentElement !== hostHero) hostHero.insertBefore(cartaoForm, ancoraHero);
-    };
-
-    function focaveis() {
-      return Array.from(modal.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
-      )).filter(el => el.getClientRects().length > 0);
-    }
-
-    /* O fechamento só esconde o modal depois da animação. Se alguém tocar
-       num CTA nesse meio-tempo, o timeout antigo apagaria o modal recém-aberto
-       — por isso ele é sempre cancelado ao abrir. */
-    let timerFechar = null;
-
-    function abrir(gatilho) {
-      if (!mqMobile.matches) return;
-      clearTimeout(timerFechar);
-      timerFechar = null;
-      if (!modal.hidden && modal.classList.contains('is-open')) return;
-      ultimoGatilho = gatilho || null;
-      modal.hidden = false;
-      void modal.offsetWidth;                 // reflow: a transição precisa sair do estado inicial
-      modal.classList.add('is-open');
-      document.body.classList.add('modal-aberto');
-      const primeiro = cartaoForm.querySelector('input:not([type=hidden])');
-      setTimeout(() => primeiro && primeiro.focus({ preventScroll: true }), REDUZIDO ? 0 : 340);
-    }
-
-    function fechar(imediato) {
-      if (modal.hidden) return;
-      modal.classList.remove('is-open');
-      document.body.classList.remove('modal-aberto');
-      clearTimeout(timerFechar);
-      if (imediato || REDUZIDO) { modal.hidden = true; timerFechar = null; }
-      else timerFechar = setTimeout(() => { modal.hidden = true; timerFechar = null; }, 340);
-      if (ultimoGatilho) { ultimoGatilho.focus({ preventScroll: true }); ultimoGatilho = null; }
-    }
-
-    function sincronizar() {
-      if (mqMobile.matches) paraModal();
-      else { fechar(true); paraHero(); }
-    }
-
-    /* Qualquer CTA que aponte para o formulário abre o modal no mobile */
-    document.addEventListener('click', (e) => {
-      const alvo = e.target.closest('a[href="#formulario"]');
-      if (!alvo || !mqMobile.matches) return;
-      e.preventDefault();
-      abrir(alvo);
-    });
-
-    modal.querySelectorAll('[data-modal-fechar]').forEach(el =>
-      el.addEventListener('click', () => fechar()));
-
-    document.addEventListener('keydown', (e) => {
-      if (modal.hidden) return;
-      if (e.key === 'Escape') { fechar(); return; }
-      if (e.key !== 'Tab') return;
-      /* Prende o foco no painel enquanto ele está aberto */
-      const f = focaveis();
-      if (!f.length) return;
-      const pri = f[0], ult = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
-      else if (!e.shiftKey && document.activeElement === ult) { e.preventDefault(); pri.focus(); }
-    });
-
-    mqMobile.addEventListener('change', sincronizar);
-    sincronizar();
-  }
-
-  /* ============================================================
      A FORMIGA DO CONTORNO
      Cada botão ganha um traçado próprio, medido a partir do seu
      tamanho real — a pílula muda de largura conforme o rótulo, então
@@ -474,360 +365,36 @@
     }
   })();
 
-  /* ============================================================
-     FORMULÁRIO
-     ============================================================ */
-  const form = document.getElementById('listaForm');
-  if (!form) return;
-
-  const sucesso = document.getElementById('formSuccess');
-  const alerta = document.getElementById('formAlert');
-  const alertaTexto = document.getElementById('formAlertText');
-  const btn = document.getElementById('cta-form');
-  const consent = form.querySelector('[name="consentimento"]');
-  const consentLabel = form.querySelector('[data-consent-label]');
-  const hp1 = document.getElementById('f-sobrenome-extra');
-  const hp2 = document.getElementById('f-confirme-email');
-
-  /* ---- Sanitização (diretriz 15) ---- */
-  function limpar(v, max) {
-    return String(v == null ? '' : v)
-      .replace(/<[^>]*>/g, '')
-      .replace(/[\x00-\x1F\x7F]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, max || 200);
-  }
-
-  const DDD_VALIDOS = new Set([
-    11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,
-    41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,
-    71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99
-  ]);
-
-  const EMAIL_DESCARTAVEL = new Set([
-    'mailinator.com','yopmail.com','tempmail.com','temp-mail.org','10minutemail.com',
-    'guerrillamail.com','sharklasers.com','trashmail.com','throwawaymail.com','getnada.com',
-    'maildrop.cc','dispostable.com','fakeinbox.com','mytemp.email','emailtemporario.com.br',
-    'tempmailo.com','moakt.com','mailnesia.com','spam4.me','grr.la','mohmal.com',
-    'minuteinbox.com','tempr.email','burnermail.io','inboxbear.com'
-  ]);
-
-  const DOMINIO_TIPICO = {
-    'gmail.con':'gmail.com','gmail.co':'gmail.com','gmial.com':'gmail.com','gmai.com':'gmail.com',
-    'gmail.cm':'gmail.com','hotmail.con':'hotmail.com','hotmial.com':'hotmail.com',
-    'hotmai.com':'hotmail.com','outlook.con':'outlook.com','yahoo.con':'yahoo.com',
-    'uol.com':'uol.com.br','bol.com':'bol.com.br'
-  };
-
-  const SPAM = /(https?:\/\/|www\.|\[url|\{\{)/i;
-
-  function mascararTel(v) {
-    const d = String(v || '').replace(/\D/g, '').slice(0, 11);
-    if (d.length > 6) return `(${d.slice(0,2)}) ${d.slice(2, d.length === 11 ? 7 : 6)}-${d.slice(d.length === 11 ? 7 : 6)}`;
-    if (d.length > 2) return `(${d.slice(0,2)}) ${d.slice(2)}`;
-    if (d.length > 0) return `(${d}`;
-    return '';
-  }
-
-  const capitalizar = s => s.split(/([ \-'’])/).map(t => {
-    if (!/\p{L}/u.test(t)) return t;
-    if (t === t.toLowerCase() || t === t.toUpperCase()) return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
-    return t;
-  }).join('');
-
-  /* Só o PRIMEIRO nome é pedido: não exigir sobrenome aqui seria
-     inventar uma regra que o formulário não pede. */
-  function validarNome(v) {
-    const s = limpar(v, 40);
-    if (!s)                    return { ok:false, msg:'Informe o seu primeiro nome.' };
-    if (SPAM.test(s))          return { ok:false, msg:'O nome não pode conter links.' };
-    if (/\d/.test(s))          return { ok:false, msg:'O nome não pode conter números.' };
-    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]+$/.test(s)) return { ok:false, msg:'Use apenas letras no seu nome.' };
-    if (s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,'').length < 2) return { ok:false, msg:'Informe um nome válido.' };
-    if (/(.)\1{3,}/.test(s))   return { ok:false, msg:'Informe um nome válido.' };
-    return { ok:true, value: capitalizar(s) };
-  }
-
-  function validarEmail(v) {
-    const s = limpar(v, 120).toLowerCase();
-    if (!s) return { ok:false, msg:'Informe o seu e-mail.' };
-    if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(s)) return { ok:false, msg:'E-mail inválido. Exemplo: nome@email.com' };
-    if (/\.\./.test(s) || /^[.@]|[.@]$/.test(s))      return { ok:false, msg:'E-mail inválido. Confira a digitação.' };
-    const dom = s.split('@')[1];
-    if (DOMINIO_TIPICO[dom])        return { ok:false, msg:`Você quis dizer @${DOMINIO_TIPICO[dom]}?` };
-    if (EMAIL_DESCARTAVEL.has(dom)) return { ok:false, msg:'Use um e-mail permanente para receber o aviso.' };
-    return { ok:true, value: s };
-  }
-
-  function validarWhats(v) {
-    const d = String(v || '').replace(/\D/g, '');
-    if (!d)                             return { ok:false, msg:'Informe o seu WhatsApp com DDD.' };
-    if (d.length < 10 || d.length > 11) return { ok:false, msg:'Informe DDD + número (10 ou 11 dígitos).' };
-    if (/^(\d)\1+$/.test(d))            return { ok:false, msg:'Informe um número válido.' };
-    if (!DDD_VALIDOS.has(Number(d.slice(0,2))))  return { ok:false, msg:'DDD inexistente. Confira os 2 primeiros dígitos.' };
-    if (d.length === 11 && d[2] !== '9')         return { ok:false, msg:'Celular com 11 dígitos deve começar com 9 após o DDD.' };
-    if (d.length === 10 && !/[2-5]/.test(d[2]))  return { ok:false, msg:'Número inválido. Se for celular, inclua o 9.' };
-    return { ok:true, value: d };
-  }
-
-  const VALIDADORES = { nome: validarNome, whatsapp: validarWhats, email: validarEmail };
-
-  const caixaErro = n => form.querySelector(`[data-error-for="${n}"]`);
-
-  function marcarErro(input, msg) {
-    input.classList.add('is-invalid');
-    input.classList.remove('is-valid');
-    input.setAttribute('aria-invalid', 'true');
-    const b = caixaErro(input.name);
-    if (b) { b.textContent = msg; b.hidden = false; }
-  }
-  function marcarOk(input) {
-    input.classList.remove('is-invalid');
-    input.classList.add('is-valid');
-    input.removeAttribute('aria-invalid');
-    const b = caixaErro(input.name);
-    if (b) { b.hidden = true; b.textContent = ''; }
-  }
-  function limparEstado(input) {
-    input.classList.remove('is-invalid', 'is-valid');
-    input.removeAttribute('aria-invalid');
-    const b = caixaErro(input.name);
-    if (b) { b.hidden = true; b.textContent = ''; }
-  }
-
-  function validarCampo(input, aplicar) {
-    const fn = VALIDADORES[input.name];
-    if (!fn) return true;
-    const r = fn(input.value);
-    if (!r.ok) { marcarErro(input, r.msg); return false; }
-    marcarOk(input);
-    if (aplicar && r.value !== undefined) {
-      input.value = input.type === 'tel' ? mascararTel(r.value) : r.value;
-    }
-    return true;
-  }
-
-  /* Validação viva: o acerto aparece na hora; o erro só depois do
-     primeiro blur, para não acusar enquanto a pessoa ainda digita. */
-  Object.keys(VALIDADORES).forEach(nome => {
-    const input = form.querySelector(`[name="${nome}"]`);
-    if (!input) return;
-    let tocado = false;
-
-    if (input.type === 'tel') {
-      input.addEventListener('input', () => { input.value = mascararTel(input.value); });
-    }
-    input.addEventListener('input', () => {
-      if (VALIDADORES[nome](input.value).ok) marcarOk(input);
-      else if (tocado) validarCampo(input, false);
-      else limparEstado(input);
-    });
-    input.addEventListener('blur', () => {
-      tocado = true;
-      if (input.value.trim() !== '') validarCampo(input, false);
-      else limparEstado(input);
-    });
-  });
-
-  if (consent) {
-    consent.addEventListener('change', () => {
-      if (!consent.checked) return;
-      consentLabel && consentLabel.classList.remove('is-error');
-      const b = caixaErro('consentimento');
-      if (b) b.hidden = true;
-    });
-  }
 
   /* ============================================================
-     BLINDAGEM ANTI-SPAM (diretriz 15)
+     CONVERSÃO — o clique que leva ao grupo
+     Sem formulário, a ação de conversão passou a ser o clique no
+     CTA. Dispara uma vez por carregamento: um mesmo visitante
+     clicando em dois botões é uma conversão, não duas.
+
+     Atenção: isto mede a INTENÇÃO de entrar no grupo, não a
+     entrada confirmada — o WhatsApp não devolve esse retorno.
      ============================================================ */
-  const ABERTO_EM = Date.now();
-  const MIN_MS = 5000;
-  const MIN_INTERACOES = 4;
-  const REENVIO_MS = 10 * 60 * 1000;
-  const CHAVE = 'sante_lista_envio';
+  (function () {
+    let contou = false;
 
-  let interacoes = 0;
-  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => {
-    document.addEventListener(ev, e => { if (e.isTrusted) interacoes++; },
-      { passive: true, capture: true });
-  });
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest && e.target.closest('a[href*="chat.whatsapp.com"]');
+      if (!link || contou) return;
+      contou = true;
 
-  const tokenHumano = 'sante_' + ABERTO_EM.toString(36) + '_' + Math.random().toString(36).slice(2, 10);
-
-  let turnstileId = null;
-  const slot = document.getElementById('turnstileSlot');
-  if (TURNSTILE_SITEKEY && slot) {
-    window.onTurnstileLoad = () => {
-      if (!window.turnstile) return;
-      turnstileId = window.turnstile.render(slot, { sitekey: TURNSTILE_SITEKEY, theme: 'light', size: 'flexible' });
-    };
-    const s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
-    s.async = true; s.defer = true;
-    document.head.appendChild(s);
-  }
-  function tokenTurnstile() {
-    if (!TURNSTILE_SITEKEY || !window.turnstile) return '';
-    try { return window.turnstile.getResponse(turnstileId) || ''; } catch (e) { return ''; }
-  }
-
-  function duplicado(email) {
-    try {
-      const b = localStorage.getItem(CHAVE);
-      if (!b) return false;
-      const u = JSON.parse(b);
-      return Date.now() - u.ts <= REENVIO_MS && u.email === email;
-    } catch (e) { return false; }
-  }
-  function registrar(email) {
-    try { localStorage.setItem(CHAVE, JSON.stringify({ email, ts: Date.now() })); } catch (e) {}
-  }
-
-  function avisar(msg, tipo) {
-    if (!alerta || !alertaTexto) return;
-    alerta.classList.toggle('form-alert--success', tipo === 'ok');
-    alerta.classList.toggle('form-alert--error', tipo !== 'ok');
-    alertaTexto.textContent = msg;
-    alerta.hidden = false;
-  }
-
-  /* ============================================================
-     ENVIO
-     ============================================================ */
-  let enviando = false;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (enviando) return;
-    if (alerta) alerta.hidden = true;
-
-    /* 1 — honeypot: bot preencheu campo invisível, descarta em silêncio */
-    if ((hp1 && hp1.value.trim() !== '') || (hp2 && hp2.value.trim() !== '')) return;
-
-    /* 2 — campos obrigatórios */
-    let primeiro = null;
-    Object.keys(VALIDADORES).forEach(nome => {
-      const input = form.querySelector(`[name="${nome}"]`);
-      if (input && !validarCampo(input, true) && !primeiro) primeiro = input;
-    });
-    if (primeiro) {
-      /* Além da marcação campo a campo, uma mensagem geral: sem ela o
-         clique no botão pode parecer que simplesmente não fez nada. */
-      avisar('Confira os campos destacados e tente novamente.');
-      primeiro.focus();
-      primeiro.scrollIntoView({ behavior: REDUZIDO ? 'auto' : 'smooth', block: 'center' });
-      return;
-    }
-
-    /* 3 — consentimento LGPD */
-    if (consent && !consent.checked) {
-      consentLabel && consentLabel.classList.add('is-error');
-      const b = caixaErro('consentimento');
-      if (b) { b.textContent = 'Marque a autorização para continuar.'; b.hidden = false; }
-      avisar('Precisamos da sua autorização para enviar as informações.');
-      consent.focus();
-      return;
-    }
-
-    /* 4 — tempo mínimo */
-    const decorrido = Date.now() - ABERTO_EM;
-    if (decorrido < MIN_MS) { avisar('Aguarde alguns segundos e envie novamente.'); return; }
-
-    /* 5 — prova de interação humana */
-    if (interacoes < MIN_INTERACOES) {
-      avisar('Não foi possível validar o envio. Recarregue a página e tente de novo.');
-      return;
-    }
-
-    /* 6 — Turnstile, quando configurado */
-    const tsToken = tokenTurnstile();
-    if (TURNSTILE_SITEKEY && !tsToken) { avisar('Confirme a verificação de segurança para continuar.'); return; }
-
-    /* 7 — reenvio duplicado */
-    const emailVal = form.querySelector('[name="email"]').value.trim().toLowerCase();
-    if (duplicado(emailVal)) {
-      avisar('Você já está na Lista VIP Sante. Fique de olho no seu WhatsApp e e-mail.', 'ok');
-      return;
-    }
-
-    enviando = true;
-    const rotuloBtn = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Enviando...';
-
-    const payload = {};
-    new FormData(form).forEach((v, k) => { payload[k] = limpar(v, 200); });
-    delete payload.sobrenome_extra;      // honeypots nunca chegam ao CRM
-    delete payload.confirme_email;
-    delete payload['cf-turnstile-response'];
-
-    const url = new URLSearchParams(window.location.search);
-    payload.utm_source   = limpar(url.get('utm_source') || 'organico', 100);
-    payload.utm_medium   = limpar(url.get('utm_medium') || '', 100);
-    payload.utm_campaign = limpar(url.get('utm_campaign') || '', 100);
-    payload.utm_content  = limpar(url.get('utm_content') || '', 100);
-    payload.utm_term     = limpar(url.get('utm_term') || '', 100);
-    payload.gclid        = limpar(url.get('gclid') || '', 200);
-    payload.fbclid       = limpar(url.get('fbclid') || '', 200);
-
-    payload.funil = FUNIL;
-    payload.cliente = 'sante-acessorios';
-    payload.origem_lead = 'lp_lista_vip_sante';
-    payload.pagina = window.location.pathname;
-    payload.submittedAt = new Date().toISOString();
-
-    payload.tempo_preenchimento = Math.round(decorrido / 1000);
-    payload.interacoes = interacoes;
-    payload.token_humano = tokenHumano;
-    if (tsToken) payload.turnstile_token = tsToken;
-
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 12000);
-      const resp = await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal
-      });
-      clearTimeout(t);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-
-      registrar(emailVal);
-
-      /* Conversão — só aqui. Deste ponto em diante o webhook já
-         respondeu com sucesso e o lead está efetivamente cadastrado.
-         Antes estas chamadas ficavam acima do try e disparavam mesmo
-         quando o envio falhava, inflando a conversão. */
       if (typeof fbq === 'function') fbq('track', 'Lead');
-      if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'lista_vip', event_label: FUNIL });
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { event_category: 'lista_vip', event_label: FUNIL });
+      }
       if (typeof dataLayer !== 'undefined' && dataLayer.push) {
-        dataLayer.push({ event: 'lista_vip_cadastro', funil: FUNIL });
+        dataLayer.push({
+          event: 'lista_vip_grupo',
+          funil: FUNIL,
+          cta: link.getAttribute('data-cta') || ''
+        });
       }
-
-      form.hidden = true;
-      if (sucesso) sucesso.hidden = false;
-
-      /* Leva ao grupo depois que a confirmação já está na tela. Se o
-         navegador bloquear a troca de página, o botão continua ali. */
-      if (GRUPO_WHATSAPP) {
-        window.setTimeout(function () {
-          window.location.href = GRUPO_WHATSAPP;
-        }, ESPERA_GRUPO_MS);
-      }
-
-    } catch (err) {
-      /* Diretriz 16 — mensagem amigável, nunca o erro cru */
-      enviando = false;
-      btn.disabled = false;
-      btn.textContent = rotuloBtn;
-      if (TURNSTILE_SITEKEY && window.turnstile) {
-        try { window.turnstile.reset(turnstileId); } catch (e) {}
-      }
-      avisar('Tivemos um problema temporário ao enviar. Tente novamente em instantes — ou fale com a gente no WhatsApp.');
-    }
-  });
+    }, true);
+  })();
 
 })();

@@ -236,7 +236,7 @@ mais a autorização LGPD (obrigatória, nunca pré-marcada).
 ```js
 const WEBHOOK_URL = '…/webhook/santeacessorios-formulario-lista-vip';
 const FUNIL = 'sante';
-const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/DoMydwxilhL8NdmHv4kgHD';
+const GRUPO_WHATSAPP = 'https://chat.whatsapp.com/DB2iq5HA4lHJRboqi2BjrU';
 const ESPERA_GRUPO_MS = 2200;                 // tempo de leitura da confirmação
 ```
 
